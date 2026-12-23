@@ -17,15 +17,13 @@ concurrency:
   group: tb710fu-uefi-ufs-cloud
   cancel-in-progress: false
 env:
-  HOMEBREW_NO_AUTO_UPDATE: 1
-  HOMEBREW_NO_INSTALL_CLEANUP: 1
-  DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+  DEBIAN_FRONTEND: noninteractive
 defaults:
   run:
     shell: bash
 jobs:
   firmware:
-    runs-on: macos-26
+    runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -51,9 +49,8 @@ jobs:
       - name: Install official CLANGPDB host tools
         run: |
           set -euo pipefail
-          brew install llvm lld mtools dtc nasm acpica
-          echo "$(brew --prefix llvm)/bin" >> "$GITHUB_PATH"
-          echo "$(brew --prefix lld)/bin" >> "$GITHUB_PATH"
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clang llvm lld mtools device-tree-compiler nasm acpica-tools build-essential uuid-dev gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu dosfstools
       - name: Build UFS-enabled firmware and verify nested modules
         env:
           GITHUB_TOKEN: ${{ github.token }}
