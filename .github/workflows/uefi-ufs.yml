@@ -45,7 +45,7 @@ jobs:
         with:
           python-version: '3.13'
       - name: Check firmware patches against pinned sources
-        run: python3 tools/ci_firmware.py check-patches --ufs --ram-gib 12
+        run: python3 tools/ci_firmware.py check-patches --ufs --lzma --ram-gib 12
       - name: Install official CLANGPDB host tools
         run: |
           set -euo pipefail
@@ -54,7 +54,7 @@ jobs:
       - name: Build UFS-enabled firmware and verify nested modules
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python3 tools/ci_firmware.py build --ufs --ram-gib 12
+        run: python3 tools/ci_firmware.py build --ufs --lzma --ram-gib 12
       - name: Collect firmware evidence
         if: always()
         run: python3 tools/ci_firmware.py collect --ram-gib 12
